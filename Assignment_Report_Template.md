@@ -1,36 +1,90 @@
 # Assignment 3 – Flask & MongoDB
 
-**Name:** [Your Name]  
-**GitHub repository:** [Paste your repository URL]
+**Name:** Manish Shinde
+
+**GitHub repository:** https://github.com/manishshinde918-png/Flask_and_MongoDB_Manish
 
 ## Objective
+
 Build a Flask application with a JSON API route and a frontend form that stores submitted data in MongoDB Atlas, with success and error handling.
 
 ## Task 1: JSON API Route
-The `/api` route reads the JSON list from `data.json` and returns it using Flask's `jsonify()` function.
 
-**Screenshot:** [Insert screenshot showing `/api` response]
+The `/api` route reads a JSON list from `data.json` and returns it using Flask's `jsonify()` function.
+
+The API was tested successfully in the browser and returned two records:
+
+- Alice – Flask
+- Bob – MongoDB
+
+**Screenshot:** `Screenshots/task1_api.png`
 
 ## Task 2: Frontend Form with MongoDB Atlas
-The home page contains a form for name, email, and message. When submitted, Flask validates the fields and inserts the data into the configured MongoDB Atlas collection.
 
-- On success, the application redirects to a page displaying **Data submitted successfully**.
-- On error, the application displays the error on the same form page without redirecting.
+The home page contains a form for entering a name, email, and message.
 
-**Screenshots to add:**
-1. Form page in browser.
-2. Successful submission page.
-3. Error displayed on the form page (for example, with MongoDB URI temporarily unset).
-4. MongoDB Atlas collection showing the inserted document.
-5. VS Code terminal showing the application running.
+Flask validates the submitted fields and inserts valid data into the configured MongoDB Atlas collection.
 
-## Commands used
+### Successful Submission
+
+Test data:
+
+- Name: Manish
+- Email: manish@example.com
+- Message: This is my first MongoDB test submission.
+
+After submission, the application redirected to a page displaying:
+
+**Data submitted successfully**
+
+**Screenshot:** `Screenshots/task3_success.png`
+
+### Error Handling
+
+The application was tested with an empty name field. Flask returned HTTP status 400 and displayed:
+
+**Please complete all fields.**
+
+The error appeared on the same form page without redirecting to the success page.
+
+**Screenshot:** `Screenshots/task4_error_handling.png`
+
+### MongoDB Atlas Verification
+
+The submitted data was successfully stored and verified in MongoDB Atlas.
+
+- Cluster: Cluster0
+- Database: flask_assignment
+- Collection: submissions
+- Documents: 1
+
+**Screenshot:** `Screenshots/task5_mongodb_record.png`
+
+### Form Page
+
+The application's home page and input fields were tested successfully.
+
+**Screenshot:** `Screenshots/task2_form.png`
+
+## Commands Used
+
 ```powershell
 python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 python app.py
 ```
 
+### MongoDB Connection Test
+
+```powershell
+python -c "import app; print(app.client.admin.command('ping'))"
+```
+
+**Result:** `{'ok': 1}`
+
+This confirmed that the Flask application successfully connected to MongoDB Atlas.
+
 ## Conclusion
-The Flask application provides a JSON API and stores form submissions in MongoDB Atlas with success and error handling.
+
+The Flask application was successfully developed and tested. It provides a JSON API, accepts form submissions, stores submitted data in MongoDB Atlas, displays a success message after successful submission, and handles invalid submissions by displaying an error on the form page.
