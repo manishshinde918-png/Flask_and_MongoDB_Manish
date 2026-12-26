@@ -1,0 +1,4 @@
+[
+  {"id": 1, "name": "Alice", "course": "Flask"},
+  {"id": 2, "name": "Bob", "course": "MongoDB"}
+]
